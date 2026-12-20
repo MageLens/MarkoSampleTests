@@ -15,7 +15,8 @@ for (const runner of ['Cypress', 'Playwright']) {
         assert.equal(prepareJourney('notice', editor).editor.id, 1);
         assert.equal(prepareJourney('navigation', editor).editor.id, 2);
         assert.throws(() => prepareJourney('unknown', editor), /Unknown/);
-        assert.equal(calls, 2);
+        assert.equal(prepareJourney('drafts', editor).editor.id, 3);
+        assert.equal(calls, 3);
     });
 }
 
@@ -31,7 +32,7 @@ test('the two standalone projects ship the same fixture code and journeys', () =
         }
         const spec = fs.readFileSync(path.join(root, runner === 'Cypress' ? 'admin-panel.cy.js' : 'admin-panel.spec.js'), 'utf8');
         const titles = Array.from(spec.matchAll(/^    (?:test|it)\('([^']+)'/gm), match => match[1]);
-        assert.equal(titles.length, 3);
+        assert.equal(titles.length, 4);
         return { code, titles };
     };
     assert.deepEqual(files('Cypress'), files('Playwright'));

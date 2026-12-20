@@ -3,7 +3,7 @@
 const { test } = require('@playwright/test');
 const { prepare: admin } = require('./fixtures.cjs');
 const { seeLogin, signIn } = require('./helpers/admin/sign-in');
-const { seeDashboard, seeNavigation, seeNoticeOnce } = require('./helpers/admin/dashboard');
+const { filterDrafts, seeDashboard, seeNavigation, seeNoticeOnce } = require('./helpers/admin/dashboard');
 
 test.describe('Marko Admin Panel', () => {
     test('redirects a guest from the dashboard to sign-in', async ({ page }) => {
@@ -27,5 +27,13 @@ test.describe('Marko Admin Panel', () => {
         await signIn(page, data);
         await seeDashboard(page, data);
         await seeNoticeOnce(page, data);
+    });
+
+    test('filters article drafts on the dashboard', async ({ page }) => {
+        const data = admin('drafts');
+
+        await signIn(page, data);
+        await seeDashboard(page, data);
+        await filterDrafts(page, data);
     });
 });

@@ -2,7 +2,7 @@
 
 # Marko sample tests
 
-The [Cypress](Test/Cypress) and [Playwright](Test/Playwright) projects exercise [Marko Admin Panel](https://packagist.org/packages/marko/admin-panel) 0.18.0 with its published Twig or Latte templates. Both cover guest redirection, permission-filtered navigation and an escaped sign-in notice that disappears on reload.
+The [Cypress](Test/Cypress) and [Playwright](Test/Playwright) projects exercise [Marko Admin Panel](https://packagist.org/packages/marko/admin-panel) 0.18.0 with its published Twig or Latte templates. Both cover guest redirection, permission-filtered navigation, an escaped sign-in notice that disappears on reload and a dashboard filter that hides and restores article drafts.
 
 ## Run with native runners
 
@@ -23,12 +23,13 @@ composer --working-dir="$MARKO_ROOT" require marko/admin-panel-twig:0.18.0 marko
 Set `config/database.php` to return `['driver' => 'sqlite', 'database' => 'database/marko-sample.sqlite']`. Keep the default `/admin` route. Use HTTPS or configure the test application's session cookie for local HTTP. Run these commands from this repository before starting the application.
 
 ```sh
-mkdir -p "$MARKO_ROOT/app" "$MARKO_ROOT/database"
+mkdir -p "$MARKO_ROOT/app" "$MARKO_ROOT/database" "$MARKO_ROOT/public"
+cp -n Test/Playwright/fixtures/public/drafts.js "$MARKO_ROOT/public/"
 test ! -e "$MARKO_ROOT/app/example" && cp -R Test/Playwright/fixtures/example "$MARKO_ROOT/app/example"
 (cd "$MARKO_ROOT" && php vendor/bin/marko db:migrate --generate --no-interaction)
 ```
 
-Both projects include the same small test module. It registers a menu and a login notice. All pages come from the installed panel. Start the application at `MARKO_BASE_URL` and run one of these projects at a time.
+Both projects include the same small test module. It registers a menu, a login notice and an article drafts widget. The widget uses the sample application script at /drafts.js. All pages come from the installed panel. Start the application at `MARKO_BASE_URL` and run one of these projects at a time.
 
 ```sh
 cd Test/Playwright

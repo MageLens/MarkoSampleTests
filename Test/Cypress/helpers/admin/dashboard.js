@@ -20,4 +20,15 @@ function seeNoticeOnce (data) {
     cy.get('[role="alert"]').should('not.exist');
 }
 
-module.exports = { seeDashboard, seeNavigation, seeNoticeOnce };
+function filterDrafts ({ query, match, other }) {
+    cy.get('#drafts [role="status"]').should('have.text', '2 drafts');
+    cy.get('#drafts input').type(query);
+    cy.get('#drafts [role="status"]').should('have.text', '1 draft');
+    cy.contains('[data-title]', match).should('be.visible');
+    cy.contains('[data-title]', other).should('not.be.visible');
+    cy.get('#drafts input').clear();
+    cy.get('#drafts [role="status"]').should('have.text', '2 drafts');
+    cy.contains('[data-title]', other).should('be.visible');
+}
+
+module.exports = { filterDrafts, seeDashboard, seeNavigation, seeNoticeOnce };

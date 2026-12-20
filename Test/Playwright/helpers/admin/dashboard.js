@@ -21,4 +21,17 @@ async function seeNoticeOnce (page, data) {
     await expect(page.getByRole('alert')).toHaveCount(0);
 }
 
-module.exports = { seeDashboard, seeNavigation, seeNoticeOnce };
+async function filterDrafts (page, { query, match, other }) {
+    const search = page.getByRole('searchbox', { name: 'Filter drafts' });
+    const status = page.getByRole('status');
+    await expect(status).toHaveText('2 drafts');
+    await search.fill(query);
+    await expect(status).toHaveText('1 draft');
+    await expect(page.getByText(match)).toBeVisible();
+    await expect(page.getByText(other)).toBeHidden();
+    await search.clear();
+    await expect(status).toHaveText('2 drafts');
+    await expect(page.getByText(other)).toBeVisible();
+}
+
+module.exports = { filterDrafts, seeDashboard, seeNavigation, seeNoticeOnce };

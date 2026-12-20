@@ -2,7 +2,7 @@
 
 const { withAdmin } = require('./helpers/admin/fixtures');
 const { seeLogin, signIn } = require('./helpers/admin/sign-in');
-const { seeDashboard, seeNavigation, seeNoticeOnce } = require('./helpers/admin/dashboard');
+const { filterDrafts, seeDashboard, seeNavigation, seeNoticeOnce } = require('./helpers/admin/dashboard');
 
 describe('Marko Admin Panel', () => {
     it('redirects a guest from the dashboard to sign-in', withAdmin('guest', data => {
@@ -20,5 +20,11 @@ describe('Marko Admin Panel', () => {
         signIn(data);
         seeDashboard(data);
         seeNoticeOnce(data);
+    }));
+
+    it('filters article drafts on the dashboard', withAdmin('drafts', data => {
+        signIn(data);
+        seeDashboard(data);
+        filterDrafts(data);
     }));
 });
