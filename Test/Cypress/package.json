@@ -1,0 +1,10 @@
+{
+  "name": "marko-cypress-samples",
+  "private": true,
+  "scripts": {
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "16.4.0"
+  }
+}

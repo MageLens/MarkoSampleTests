@@ -1,0 +1,5 @@
+{
+    "name": "app/example",
+    "autoload": {"psr-4": {"App\\Example\\": "src/"}},
+    "extra": {"marko": {"module": true}}
+}
